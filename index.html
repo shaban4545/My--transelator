@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المترجم الذكي الشامل | نصوص + صور + PDF</title>
-  <script src="https://cloudflare.com"></script>
+  <script src="https://jsdelivr.net"></script>
   <style>
     :root { --p: #1a73e8; --bg: #f4f6f9; }
     body { font-family: system-ui, sans-serif; max-width: 850px; margin: 15px auto; padding: 12px; background: var(--bg); color: #1f2937; line-height: 1.7; }
@@ -90,7 +90,7 @@
     <div id="res" class="res" dir="rtl">ستظهر الترجمة هنا...</div>
   </div>
   <script>
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cloudflare.com';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://jsdelivr.net';
     let fz = 18, dr = 'rtl', stop = false, tasks = [];
 
     function setR(m) {
