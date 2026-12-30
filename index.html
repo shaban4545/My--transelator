@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المترجم الذكي الشامل | نصوص + صور + PDF</title>
-  <script src="https://jsdelivr.net"></script>
   <style>
     :root { --p: #1a73e8; --bg: #f4f6f9; }
     body { font-family: system-ui, sans-serif; max-width: 850px; margin: 15px auto; padding: 12px; background: var(--bg); color: #1f2937; line-height: 1.7; }
@@ -90,7 +89,14 @@
     <div id="res" class="res" dir="rtl">ستظهر الترجمة هنا...</div>
   </div>
   <script>
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://jsdelivr.net';
+    const cdnBase = "https://" + "cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/";
+    const pdfScript = document.createElement("script");
+    pdfScript.src = cdnBase + "pdf.min.js";
+    pdfScript.onload = () => {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = cdnBase + "pdf.worker.min.js";
+    };
+    document.head.appendChild(pdfScript);
+
     let fz = 18, dr = 'rtl', stop = false, tasks = [];
 
     function setR(m) {
@@ -118,9 +124,10 @@
     async function onPdf(e) {
       const f = e.target.files[0]; if (!f) return;
       const st = document.getElementById('st'); tasks = []; document.getElementById('src').value = "";
+      if (!window.pdfjsLib) { st.innerText = "⏳ جاري تحميل قارئ PDF، انتظر ثانيتين وأعد اختيار الملف..."; return; }
       st.innerText = "⏳ جاري فحص صفحات PDF...";
       try {
-        const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+        const pdf = await window.pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
         let tc = 0, sc = 0;
         for (let p = 1; p <= pdf.numPages; p++) {
           st.innerText = `⏳ فحص صفحة ${p} من ${pdf.numPages}...`;
@@ -138,7 +145,7 @@
           }
         }
         st.innerText = `✅ جاهز: ${pdf.numPages} صفحة (${tc} نصية + ${sc} مصورة OCR)! اضغط ابدأ الترجمة.`;
-      } catch { st.innerText = "❌ خطأ في قراءة PDF."; }
+      } catch (err) { st.innerText = "❌ خطأ في قراءة PDF: " + err.message; }
     }
     function splitTxt(t) {
       const out = []; let cur = "";
