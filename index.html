@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>المترجم الذكي الاحترافي | يدعم مئات الصفحات</title>
+  <title>المترجم الذكي الاحترافي | يدعم ملفات PDF ومئات الصفحات</title>
+  <script src="https://cloudflare.com"></script>
   <style>
     :root { --primary: #1a73e8; --bg: #f4f6f9; --card: #ffffff; --text: #1f2937; }
     body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; max-width: 850px; margin: 15px auto; padding: 12px; background: var(--bg); color: var(--text); line-height: 1.7; }
@@ -13,8 +14,14 @@
     .guide-box strong { color: #0b4f9f; }
     .chess-badge { display: inline-block; direction: ltr; unicode-bidi: isolate; background: #e2e8f0; color: #0f172a; padding: 1px 6px; border-radius: 4px; font-family: monospace; font-weight: bold; font-size: 14px; }
     label { font-weight: bold; display: block; margin-bottom: 6px; font-size: 15px; }
-    textarea, select, input { width: 100%; padding: 12px; margin-bottom: 14px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 16px; font-family: inherit; }
+    textarea, select, input[type="text"] { width: 100%; padding: 12px; margin-bottom: 14px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 16px; font-family: inherit; }
     textarea:focus, input:focus, select:focus { outline: none; border-color: var(--primary); }
+    
+    /* صندوق رفع PDF */
+    .pdf-upload-box { border: 2px dashed #1a73e8; background: #f8fafc; padding: 16px; border-radius: 10px; text-align: center; margin-bottom: 16px; cursor: pointer; transition: 0.2s; }
+    .pdf-upload-box:hover { background: #eef6ff; }
+    .pdf-status { font-size: 14px; color: #0f766e; font-weight: bold; margin-top: 8px; }
+
     .btn-main { background: var(--primary); color: white; border: none; padding: 14px; border-radius: 8px; font-size: 17px; cursor: pointer; width: 100%; font-weight: bold; transition: 0.2s; }
     .btn-main:hover { background: #1557b0; }
     .btn-main:disabled { background: #94a3b8; cursor: not-allowed; }
@@ -33,12 +40,12 @@
 <body>
 
   <div class="card">
-    <h2>🌐 المترجم الذكي الدقيق (يدعم مئات الصفحات)</h2>
+    <h2>🌐 المترجم الذكي الدقيق (يدعم ملفات PDF ومئات الصفحات)</h2>
     <div class="guide-box">
       <strong>📖 دليل القراءة السريع (لتجنب تداخل الرموز):</strong><br>
       • <strong>اتجاه القراءة:</strong> النصوص العربية تُقرأ من <strong>اليمين إلى اليسار (⬅️)</strong>.<br>
       • <strong>رموز الشطرنج:</strong> عند ظهور رمز مثل <span class="chess-badge">Qxe4+</span> وسط الكلام العربي، اقرأه من <strong>اليسار لليمين (➡️)</strong> ثم أكمل الكلام العربي من اليمين لليسار.<br>
-      • <strong>الكتب الطويلة:</strong> الصق مئات الصفحات؛ الموقع يقسمها بهدوء ويترجمها بالتتابع مع استراحة ذكية لضمان عدم التوقف.
+      • <strong>ملفات PDF:</strong> اختر ملف PDF من جهازك وسيتم استخراج جميع صفحاته وترجمتها بالتتابع تلقائياً.
     </div>
 
     <label>اختر لغة الترجمة المطلوبة:</label>
@@ -58,8 +65,17 @@
     </div>
     <input type="text" id="customRules" placeholder="اكتب أي شرط إضافي هنا (مثال: لا تترجم صفحة 3، أو اترك أسماء اللاعبين بالإنجليزية)...">
 
-    <label>النص المراد ترجمته (يدعم مئات الصفحات):</label>
-    <textarea id="sourceText" rows="7" placeholder="ضع النص أو الكتاب الكامل هنا..."></textarea>
+    <!-- مكان رفع ملف PDF -->
+    <label>📄 رفع ملف PDF لترجمته (أو الصق النص في المربع بالأسفل):</label>
+    <div class="pdf-upload-box" onclick="document.getElementById('pdfInput').click()">
+      <strong>📁 اضغط هنا لاختيار ملف PDF من جهازك</strong><br>
+      <span style="font-size: 13px; color: #64748b;">سيتم استخراج النص من جميع الصفحات تلقائياً</span>
+      <input type="file" id="pdfInput" accept=".pdf" style="display:none;" onchange="handlePdfUpload(event)">
+      <div id="pdfStatus" class="pdf-status"></div>
+    </div>
+
+    <label>النص المستخرج أو المكتوب يدوياً:</label>
+    <textarea id="sourceText" rows="7" placeholder="سيظهر نص ملف PDF هنا تلقائياً، أو يمكنك لصق أي نص يدوياً..."></textarea>
 
     <button id="translateBtn" class="btn-main" onclick="startBatchTranslation()">ابدأ الترجمة الدقيقة والمنسقة ✨</button>
     <button id="stopBtn" class="btn-stop" onclick="stopTranslation()">⏹️ إيقاف الترجمة مؤقتاً</button>
@@ -69,7 +85,6 @@
       <div id="progressText" class="progress-text">جاري التجهيز...</div>
     </div>
   </div>
-
   <div class="card">
     <div class="result-header">
       <label style="margin:0;">📄 النص المترجم:</label>
@@ -85,9 +100,39 @@
   </div>
 
   <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cloudflare.com';
+
     let currentSize = 18;
     let currentDir = 'rtl';
     let isStopped = false;
+
+    async function handlePdfUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const statusDiv = document.getElementById('pdfStatus');
+      const sourceArea = document.getElementById('sourceText');
+      statusDiv.innerText = "⏳ جاري قراءة واستخراج النص من ملف PDF...";
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        let fullText = "";
+
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          statusDiv.innerText = `⏳ جاري استخراج صفحة ${pageNum} من ${pdf.numPages}...`;
+          const page = await pdf.getPage(pageNum);
+          const textContent = await page.getTextContent();
+          const pageText = textContent.items.map(item => item.str).join(" ");
+          fullText += `--- [صفحة ${pageNum}] ---\n${pageText}\n\n`;
+        }
+
+        sourceArea.value = fullText;
+        statusDiv.innerText = `✅ تم استخراج ${pdf.numPages} صفحة بنجاح! اضغط الآن على زر "ابدأ الترجمة".`;
+      } catch (error) {
+        statusDiv.innerText = "❌ تعذر قراءة ملف PDF. تأكد أنه ملف نصي وليس صوراً ممسوحة ضوئياً.";
+      }
+    }
 
     function setChessRule() {
       document.getElementById('customRules').value = "وضع الشطرنج الصارم: ترجم الشرح والتحليل فقط، ويُمنع منعاً باتاً ترجمة أو تعريب أي رمز شطرنجي أو اختصار قطعة أو رقم نقلة (مثل: K, Q, R, B, N, 1. e4, Nf3, Qxe4+, O-O, +-). اتركها بالإنجليزية كما هي مع عزلها بمسافات واضحة.";
@@ -190,7 +235,7 @@
       const progressFill = document.getElementById('progressFill');
       const progressText = document.getElementById('progressText');
 
-      if (!text.trim()) return alert("يرجى إدخال نص للترجمة أولاً");
+      if (!text.trim()) return alert("يرجى رفع ملف PDF أو إدخال نص للترجمة أولاً");
 
       isStopped = false;
       btn.disabled = true;
