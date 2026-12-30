@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>المترجم الذكي الاحترافي | دقيق ومنسق</title>
+  <title>المترجم الذكي الاحترافي | يدعم مئات الصفحات</title>
   <style>
     :root { --primary: #1a73e8; --bg: #f4f6f9; --card: #ffffff; --text: #1f2937; }
     body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; max-width: 850px; margin: 15px auto; padding: 12px; background: var(--bg); color: var(--text); line-height: 1.7; }
@@ -18,22 +18,27 @@
     .btn-main { background: var(--primary); color: white; border: none; padding: 14px; border-radius: 8px; font-size: 17px; cursor: pointer; width: 100%; font-weight: bold; transition: 0.2s; }
     .btn-main:hover { background: #1557b0; }
     .btn-main:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-stop { background: #dc2626; color: white; border: none; padding: 10px; border-radius: 8px; font-size: 15px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 8px; display: none; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
     .preset-btn { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 7px 12px; border-radius: 6px; font-size: 13px; cursor: pointer; font-weight: 600; }
     .preset-btn.active { background: #dbeafe; color: #1d4ed8; border-color: #1d4ed8; }
+    .progress-bar { background: #e2e8f0; border-radius: 8px; height: 26px; overflow: hidden; margin-top: 12px; display: none; position: relative; }
+    .progress-fill { background: #10b981; height: 100%; width: 0%; transition: width 0.3s; }
+    .progress-text { position: absolute; width: 100%; text-align: center; top: 0; left: 0; font-size: 13px; font-weight: bold; color: #0f172a; line-height: 26px; }
     .result-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-    .format-controls button { background: #e2e8f0; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: bold; }
+    .format-controls button { background: #e2e8f0; border: none; padding: 6px 10px; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
     .result-box { background: #ffffff; padding: 18px; border-radius: 8px; border: 1px solid #cbd5e1; min-height: 150px; white-space: pre-wrap; font-size: 18px; line-height: 1.8; unicode-bidi: plaintext; }
   </style>
 </head>
 <body>
 
   <div class="card">
-    <h2>🌐 المترجم الذكي الدقيق</h2>
+    <h2>🌐 المترجم الذكي الدقيق (يدعم مئات الصفحات)</h2>
     <div class="guide-box">
       <strong>📖 دليل القراءة السريع (لتجنب تداخل الرموز):</strong><br>
-      • <strong>اتجاه القراءة:</strong> النصوص العربية تُقرأ كالمعتاد من <strong>اليمين إلى اليسار (⬅️)</strong>.<br>
-      • <strong>قراءة رموز الشطرنج:</strong> عند ظهور رمز مثل <span class="chess-badge">Qxe4+</span> وسط الكلام العربي، اقرأ الرمز نفسه من <strong>اليسار لليمين (➡️)</strong> (أي: الوزير Q يأخذ x مربع e4 مع كش +)، ثم أكمل قراءة الكلام العربي بعده من اليمين لليسار دون قلق؛ الموقع يعزل الرموز تلقائياً لكي لا تنعكس.
+      • <strong>اتجاه القراءة:</strong> النصوص العربية تُقرأ من <strong>اليمين إلى اليسار (⬅️)</strong>.<br>
+      • <strong>رموز الشطرنج:</strong> عند ظهور رمز مثل <span class="chess-badge">Qxe4+</span> وسط الكلام العربي، اقرأه من <strong>اليسار لليمين (➡️)</strong> ثم أكمل الكلام العربي من اليمين لليسار.<br>
+      • <strong>الكتب الطويلة:</strong> الصق مئات الصفحات؛ الموقع يقسمها بهدوء ويترجمها بالتتابع مع استراحة ذكية لضمان عدم التوقف.
     </div>
 
     <label>اختر لغة الترجمة المطلوبة:</label>
@@ -45,7 +50,7 @@
       <option value="الإسبانية">الإسبانية (Español)</option>
     </select>
 
-    <label>أوضاع الدقة والاستثناءات (اضغط للتفعيل السريع أو اكتب شرطك):</label>
+    <label>أوضاع الدقة والاستثناءات:</label>
     <div class="toolbar">
       <button type="button" id="chessBtn" class="preset-btn" onclick="setChessRule()">♟️ وضع الشطرنج الصارم (حماية الرموز والقطع)</button>
       <button type="button" id="codeBtn" class="preset-btn" onclick="setCodeRule()">💻 استثناء الأكواد والمصطلحات</button>
@@ -53,28 +58,36 @@
     </div>
     <input type="text" id="customRules" placeholder="اكتب أي شرط إضافي هنا (مثال: لا تترجم صفحة 3، أو اترك أسماء اللاعبين بالإنجليزية)...">
 
-    <label>النص المراد ترجمته:</label>
-    <textarea id="sourceText" rows="6" placeholder="ضع النص أو تحليل الشطرنج هنا..."></textarea>
+    <label>النص المراد ترجمته (يدعم مئات الصفحات):</label>
+    <textarea id="sourceText" rows="7" placeholder="ضع النص أو الكتاب الكامل هنا..."></textarea>
 
-    <button id="translateBtn" class="btn-main" onclick="translateText()">ترجم بدقة وتنسيق ✨</button>
+    <button id="translateBtn" class="btn-main" onclick="startBatchTranslation()">ابدأ الترجمة الدقيقة والمنسقة ✨</button>
+    <button id="stopBtn" class="btn-stop" onclick="stopTranslation()">⏹️ إيقاف الترجمة مؤقتاً</button>
+
+    <div id="progressBar" class="progress-bar">
+      <div id="progressFill" class="progress-fill"></div>
+      <div id="progressText" class="progress-text">جاري التجهيز...</div>
+    </div>
   </div>
 
   <div class="card">
     <div class="result-header">
       <label style="margin:0;">📄 النص المترجم:</label>
       <div class="format-controls">
-        <button type="button" onclick="changeFontSize(2)" title="تكبير الخط">A+ تكبير</button>
-        <button type="button" onclick="changeFontSize(-2)" title="تصغير الخط">A- تصغير</button>
-        <button type="button" onclick="toggleDir()" title="عكس اتجاه المحاذاة">⇄ يمين/يسار</button>
-        <button type="button" onclick="copyResult()" style="background:#10b981; color:white;">📋 نسخ</button>
+        <button type="button" onclick="changeFontSize(2)">A+ تكبير</button>
+        <button type="button" onclick="changeFontSize(-2)">A- تصغير</button>
+        <button type="button" onclick="toggleDir()">⇄ يمين/يسار</button>
+        <button type="button" onclick="copyResult()" style="background:#10b981; color:white;">📋 نسخ الكل</button>
+        <button type="button" onclick="downloadTxt()" style="background:#0284c7; color:white;">💾 حفظ كملف</button>
       </div>
     </div>
-    <div id="result" class="result-box" dir="rtl">ستظهر الترجمة المنسقة هنا...</div>
+    <div id="result" class="result-box" dir="rtl">ستظهر الترجمة المنسقة هنا أولاً بأول...</div>
   </div>
 
   <script>
     let currentSize = 18;
     let currentDir = 'rtl';
+    let isStopped = false;
 
     function setChessRule() {
       document.getElementById('customRules').value = "وضع الشطرنج الصارم: ترجم الشرح والتحليل فقط، ويُمنع منعاً باتاً ترجمة أو تعريب أي رمز شطرنجي أو اختصار قطعة أو رقم نقلة (مثل: K, Q, R, B, N, 1. e4, Nf3, Qxe4+, O-O, +-). اتركها بالإنجليزية كما هي مع عزلها بمسافات واضحة.";
@@ -106,7 +119,17 @@
     function copyResult() {
       const text = document.getElementById('result').innerText;
       navigator.clipboard.writeText(text);
-      alert("تم نسخ الترجمة بنجاح!");
+      alert("تم نسخ الترجمة بالكامل بنجاح!");
+    }
+
+    function downloadTxt() {
+      const text = document.getElementById('result').innerText;
+      if (!text || text.includes("ستظهر الترجمة")) return alert("لا يوجد نص مترجم لحفظه بعد.");
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "translated_book.txt";
+      link.click();
     }
 
     function formatChessSymbols(text) {
@@ -114,42 +137,110 @@
       return text.replace(chessRegex, '<span class="chess-badge">$1</span>');
     }
 
-    async function translateText() {
+    function splitTextSmartly(text, maxChunkSize = 2500) {
+      const paragraphs = text.split(/\n+/);
+      const chunks = [];
+      let currentChunk = "";
+
+      for (let p of paragraphs) {
+        if ((currentChunk.length + p.length) > maxChunkSize && currentChunk.length > 0) {
+          chunks.push(currentChunk.trim());
+          currentChunk = p + "\n\n";
+        } else {
+          currentChunk += p + "\n\n";
+        }
+      }
+      if (currentChunk.trim().length > 0) {
+        chunks.push(currentChunk.trim());
+      }
+      return chunks;
+    }
+
+    function stopTranslation() {
+      isStopped = true;
+      document.getElementById('stopBtn').innerText = "جاري الإيقاف بعد انتهاء الجزء الحالي...";
+    }
+
+    async function translateChunkWithRetry(chunkText, targetLang, customRules, retries = 2) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const res = await fetch('/api/translate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: chunkText, targetLang, customRules })
+          });
+          const data = await res.json();
+          if (data.translatedText) return { ok: true, text: data.translatedText };
+          if (attempt < retries) await new Promise(r => setTimeout(r, 5000));
+        } catch (err) {
+          if (attempt < retries) await new Promise(r => setTimeout(r, 5000));
+        }
+      }
+      return { ok: false };
+    }
+
+    async function startBatchTranslation() {
       const text = document.getElementById('sourceText').value;
       const targetLang = document.getElementById('targetLang').value;
       const customRules = document.getElementById('customRules').value;
       const btn = document.getElementById('translateBtn');
+      const stopBtn = document.getElementById('stopBtn');
       const resultDiv = document.getElementById('result');
+      const progressBar = document.getElementById('progressBar');
+      const progressFill = document.getElementById('progressFill');
+      const progressText = document.getElementById('progressText');
 
       if (!text.trim()) return alert("يرجى إدخال نص للترجمة أولاً");
 
+      isStopped = false;
       btn.disabled = true;
-      btn.innerText = "جاري الترجمة والتنسيق بدقة...";
-      resultDiv.innerText = "انتظر لحظات...";
+      stopBtn.style.display = "block";
+      stopBtn.innerText = "⏹️ إيقاف الترجمة مؤقتاً";
+      progressBar.style.display = "block";
+      resultDiv.innerHTML = "";
 
-      try {
-        const res = await fetch('/api/translate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text, targetLang, customRules })
-        });
-        const data = await res.json();
-        
-        if (data.translatedText) {
-          const escaped = data.translatedText
+      const chunks = splitTextSmartly(text, 2500);
+      let fullTranslatedText = "";
+
+      for (let i = 0; i < chunks.length; i++) {
+        if (isStopped) {
+          progressText.innerText = `تم الإيقاف عند الجزء ${i} من ${chunks.length}`;
+          break;
+        }
+
+        const percent = Math.round(((i) / chunks.length) * 100);
+        progressFill.style.width = percent + "%";
+        progressText.innerText = `جاري ترجمة الجزء ${i + 1} من ${chunks.length} (${percent}%)...`;
+        btn.innerText = `جاري العمل بهدوء ودقة (${i + 1}/${chunks.length})...`;
+
+        const response = await translateChunkWithRetry(chunks[i], targetLang, customRules);
+
+        if (response.ok) {
+          fullTranslatedText += response.text + "\n\n";
+          const escaped = fullTranslatedText
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;");
           resultDiv.innerHTML = formatChessSymbols(escaped);
         } else {
-          resultDiv.innerText = data.error;
+          fullTranslatedText += `\n[⚠️ تعذر ترجمة الجزء ${i + 1} بعد عدة محاولات]\n\n`;
+          resultDiv.innerText = fullTranslatedText;
         }
-      } catch (err) {
-        resultDiv.innerText = "حدث خطأ في الاتصال بالسيرفر.";
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "ترجم بدقة وتنسيق ✨";
+
+        if (i < chunks.length - 1 && !isStopped) {
+          progressText.innerText = `استراحة قصيرة لحماية الباقة المجانية (${i + 1}/${chunks.length})...`;
+          await new Promise(r => setTimeout(r, 4000));
+        }
       }
+
+      if (!isStopped) {
+        progressFill.style.width = "100%";
+        progressText.innerText = `✅ اكتملت ترجمة جميع الأجزاء (${chunks.length}/${chunks.length}) بنجاح!`;
+      }
+
+      btn.disabled = false;
+      btn.innerText = "ابدأ الترجمة الدقيقة والمنسقة ✨";
+      stopBtn.style.display = "none";
     }
   </script>
 </body>
