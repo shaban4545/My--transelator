@@ -3,289 +3,182 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>المترجم الذكي الاحترافي | يدعم ملفات PDF ومئات الصفحات</title>
+  <title>المترجم الذكي الشامل | نصوص + صور + PDF</title>
   <script src="https://cloudflare.com"></script>
   <style>
-    :root { --primary: #1a73e8; --bg: #f4f6f9; --card: #ffffff; --text: #1f2937; }
-    body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; max-width: 850px; margin: 15px auto; padding: 12px; background: var(--bg); color: var(--text); line-height: 1.7; }
-    .card { background: var(--card); padding: 18px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; }
-    h2 { margin-top: 0; color: var(--primary); font-size: 22px; }
-    .guide-box { background: #eef6ff; border-right: 4px solid var(--primary); padding: 12px 15px; border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
-    .guide-box strong { color: #0b4f9f; }
-    .chess-badge { display: inline-block; direction: ltr; unicode-bidi: isolate; background: #e2e8f0; color: #0f172a; padding: 1px 6px; border-radius: 4px; font-family: monospace; font-weight: bold; font-size: 14px; }
+    :root { --p: #1a73e8; --bg: #f4f6f9; }
+    body { font-family: system-ui, sans-serif; max-width: 850px; margin: 15px auto; padding: 12px; background: var(--bg); color: #1f2937; line-height: 1.7; }
+    .card { background: #fff; padding: 18px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 16px; }
+    h2 { margin-top: 0; color: var(--p); font-size: 21px; }
+    .guide { background: #eef6ff; border-right: 4px solid var(--p); padding: 12px; border-radius: 8px; font-size: 14px; margin-bottom: 14px; }
+    .chess { display: inline-block; direction: ltr; unicode-bidi: isolate; background: #e2e8f0; color: #0f172a; padding: 1px 6px; border-radius: 4px; font-family: monospace; font-weight: bold; font-size: 14px; }
     label { font-weight: bold; display: block; margin-bottom: 6px; font-size: 15px; }
-    textarea, select, input[type="text"] { width: 100%; padding: 12px; margin-bottom: 14px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 16px; font-family: inherit; }
-    textarea:focus, input:focus, select:focus { outline: none; border-color: var(--primary); }
-    
-    /* صندوق رفع PDF */
-    .pdf-upload-box { border: 2px dashed #1a73e8; background: #f8fafc; padding: 16px; border-radius: 10px; text-align: center; margin-bottom: 16px; cursor: pointer; transition: 0.2s; }
-    .pdf-upload-box:hover { background: #eef6ff; }
-    .pdf-status { font-size: 14px; color: #0f766e; font-weight: bold; margin-top: 8px; }
-
-    .btn-main { background: var(--primary); color: white; border: none; padding: 14px; border-radius: 8px; font-size: 17px; cursor: pointer; width: 100%; font-weight: bold; transition: 0.2s; }
-    .btn-main:hover { background: #1557b0; }
-    .btn-main:disabled { background: #94a3b8; cursor: not-allowed; }
-    .btn-stop { background: #dc2626; color: white; border: none; padding: 10px; border-radius: 8px; font-size: 15px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 8px; display: none; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
-    .preset-btn { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 7px 12px; border-radius: 6px; font-size: 13px; cursor: pointer; font-weight: 600; }
-    .preset-btn.active { background: #dbeafe; color: #1d4ed8; border-color: #1d4ed8; }
-    .progress-bar { background: #e2e8f0; border-radius: 8px; height: 26px; overflow: hidden; margin-top: 12px; display: none; position: relative; }
-    .progress-fill { background: #10b981; height: 100%; width: 0%; transition: width 0.3s; }
-    .progress-text { position: absolute; width: 100%; text-align: center; top: 0; left: 0; font-size: 13px; font-weight: bold; color: #0f172a; line-height: 26px; }
-    .result-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-    .format-controls button { background: #e2e8f0; border: none; padding: 6px 10px; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
-    .result-box { background: #ffffff; padding: 18px; border-radius: 8px; border: 1px solid #cbd5e1; min-height: 150px; white-space: pre-wrap; font-size: 18px; line-height: 1.8; unicode-bidi: plaintext; }
+    textarea, select, input[type="text"] { width: 100%; padding: 11px; margin-bottom: 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    .up { border: 2px dashed var(--p); background: #f8fafc; padding: 12px; border-radius: 10px; text-align: center; cursor: pointer; }
+    .up:hover { background: #eef6ff; }
+    .status { font-size: 14px; color: #0f766e; font-weight: bold; margin-bottom: 10px; }
+    .btn { background: var(--p); color: #fff; border: none; padding: 13px; border-radius: 8px; font-size: 17px; cursor: pointer; width: 100%; font-weight: bold; }
+    .btn:disabled { background: #94a3b8; }
+    .stop { background: #dc2626; color: #fff; border: none; padding: 10px; border-radius: 8px; font-size: 15px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 8px; display: none; }
+    .bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 6px; font-size: 13px; cursor: pointer; font-weight: 600; }
+    .chip.on { background: #dbeafe; color: #1d4ed8; border-color: #1d4ed8; }
+    .pbar { background: #e2e8f0; border-radius: 8px; height: 24px; overflow: hidden; margin-top: 12px; display: none; position: relative; }
+    .pfill { background: #10b981; height: 100%; width: 0%; transition: width .3s; }
+    .ptxt { position: absolute; width: 100%; text-align: center; top: 0; left: 0; font-size: 13px; font-weight: bold; line-height: 24px; }
+    .rhead { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .ctrls button { background: #e2e8f0; border: none; padding: 6px 10px; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: bold; }
+    .res { background: #fff; padding: 16px; border-radius: 8px; border: 1px solid #cbd5e1; min-height: 150px; white-space: pre-wrap; font-size: 18px; line-height: 1.8; unicode-bidi: plaintext; }
   </style>
 </head>
 <body>
-
   <div class="card">
-    <h2>🌐 المترجم الذكي الدقيق (يدعم ملفات PDF ومئات الصفحات)</h2>
-    <div class="guide-box">
-      <strong>📖 دليل القراءة السريع (لتجنب تداخل الرموز):</strong><br>
-      • <strong>اتجاه القراءة:</strong> النصوص العربية تُقرأ من <strong>اليمين إلى اليسار (⬅️)</strong>.<br>
-      • <strong>رموز الشطرنج:</strong> عند ظهور رمز مثل <span class="chess-badge">Qxe4+</span> وسط الكلام العربي، اقرأه من <strong>اليسار لليمين (➡️)</strong> ثم أكمل الكلام العربي من اليمين لليسار.<br>
-      • <strong>ملفات PDF:</strong> اختر ملف PDF من جهازك وسيتم استخراج جميع صفحاته وترجمتها بالتتابع تلقائياً.
+    <h2>🌐 المترجم الذكي الشامل (نصوص + صور + PDF)</h2>
+    <div class="guide">
+      <strong>📖 دليل القراءة السريع:</strong><br>
+      • النصوص العربية تُقرأ من <strong>اليمين لليسار (⬅️)</strong>.<br>
+      • رموز الشطرنج مثل <span class="chess">Qxe4+</span> تُقرأ من <strong>اليسار لليمين (➡️)</strong> وسط الكلام العربي دون تداخل.<br>
+      • يدعم ملفات PDF المختلطة (نصوص + صفحات مصورة OCR) ومئات الصفحات بالتتابع.
     </div>
-
-    <label>اختر لغة الترجمة المطلوبة:</label>
-    <select id="targetLang">
+    <label>لغة الترجمة:</label>
+    <select id="lang">
       <option value="العربية">العربية (منسقة ومضبوطة)</option>
       <option value="الإنجليزية">الإنجليزية (English)</option>
       <option value="الفرنسية">الفرنسية (Français)</option>
       <option value="الألمانية">الألمانية (Deutsch)</option>
       <option value="الإسبانية">الإسبانية (Español)</option>
     </select>
-
     <label>أوضاع الدقة والاستثناءات:</label>
-    <div class="toolbar">
-      <button type="button" id="chessBtn" class="preset-btn" onclick="setChessRule()">♟️ وضع الشطرنج الصارم (حماية الرموز والقطع)</button>
-      <button type="button" id="codeBtn" class="preset-btn" onclick="setCodeRule()">💻 استثناء الأكواد والمصطلحات</button>
-      <button type="button" id="clearBtn" class="preset-btn" onclick="clearRule()">🗑️ مسح الشروط</button>
+    <div class="bar">
+      <button type="button" id="cBtn" class="chip" onclick="setR(1)">♟️ وضع الشطرنج الصارم</button>
+      <button type="button" class="chip" onclick="setR(2)">💻 استثناء الأكواد</button>
+      <button type="button" class="chip" onclick="setR(0)">🗑️ مسح</button>
     </div>
-    <input type="text" id="customRules" placeholder="اكتب أي شرط إضافي هنا (مثال: لا تترجم صفحة 3، أو اترك أسماء اللاعبين بالإنجليزية)...">
-
-    <!-- مكان رفع ملف PDF -->
-    <label>📄 رفع ملف PDF لترجمته (أو الصق النص في المربع بالأسفل):</label>
-    <div class="pdf-upload-box" onclick="document.getElementById('pdfInput').click()">
-      <strong>📁 اضغط هنا لاختيار ملف PDF من جهازك</strong><br>
-      <span style="font-size: 13px; color: #64748b;">سيتم استخراج النص من جميع الصفحات تلقائياً</span>
-      <input type="file" id="pdfInput" accept=".pdf" style="display:none;" onchange="handlePdfUpload(event)">
-      <div id="pdfStatus" class="pdf-status"></div>
-    </div>
-
-    <label>النص المستخرج أو المكتوب يدوياً:</label>
-    <textarea id="sourceText" rows="7" placeholder="سيظهر نص ملف PDF هنا تلقائياً، أو يمكنك لصق أي نص يدوياً..."></textarea>
-
-    <button id="translateBtn" class="btn-main" onclick="startBatchTranslation()">ابدأ الترجمة الدقيقة والمنسقة ✨</button>
-    <button id="stopBtn" class="btn-stop" onclick="stopTranslation()">⏹️ إيقاف الترجمة مؤقتاً</button>
-
-    <div id="progressBar" class="progress-bar">
-      <div id="progressFill" class="progress-fill"></div>
-      <div id="progressText" class="progress-text">جاري التجهيز...</div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="result-header">
-      <label style="margin:0;">📄 النص المترجم:</label>
-      <div class="format-controls">
-        <button type="button" onclick="changeFontSize(2)">A+ تكبير</button>
-        <button type="button" onclick="changeFontSize(-2)">A- تصغير</button>
-        <button type="button" onclick="toggleDir()">⇄ يمين/يسار</button>
-        <button type="button" onclick="copyResult()" style="background:#10b981; color:white;">📋 نسخ الكل</button>
-        <button type="button" onclick="downloadTxt()" style="background:#0284c7; color:white;">💾 حفظ كملف</button>
+    <input type="text" id="rules" placeholder="شروط إضافية (مثال: لا تترجم صفحة 3)...">
+    <label>📁 ارفع ملف PDF أو صورة:</label>
+    <div class="grid">
+      <div class="up" onclick="document.getElementById('pdfIn').click()">
+        <strong>📄 اختر ملف PDF</strong><br><small>نصوص + صور ممسوحة معاً</small>
+        <input type="file" id="pdfIn" accept=".pdf" hidden onchange="onPdf(event)">
+      </div>
+      <div class="up" onclick="document.getElementById('imgIn').click()">
+        <strong>🖼️ اختر صورة</strong><br><small>لقطة شاشة أو صفحة كتاب</small>
+        <input type="file" id="imgIn" accept="image/*" hidden onchange="onImg(event)">
       </div>
     </div>
-    <div id="result" class="result-box" dir="rtl">ستظهر الترجمة المنسقة هنا أولاً بأول...</div>
+    <div id="st" class="status"></div>
+    <label>أو الصق النص يدوياً:</label>
+    <textarea id="src" rows="5" placeholder="ضع النص هنا أو ارفع ملفاً من الأعلى..."></textarea>
+    <button id="goBtn" class="btn" onclick="run()">ابدأ الترجمة الدقيقة ✨</button>
+    <button id="stBtn" class="stop" onclick="stop=true">⏹️ إيقاف مؤقت</button>
+    <div id="pbar" class="pbar"><div id="pfill" class="pfill"></div><div id="ptxt" class="ptxt"></div></div>
   </div>
 
+  <div class="card">
+    <div class="rhead">
+      <label style="margin:0">📄 النص المترجم:</label>
+      <div class="ctrls">
+        <button type="button" onclick="sz(2)">A+</button>
+        <button type="button" onclick="sz(-2)">A-</button>
+        <button type="button" onclick="dir()">⇄ يمين/يسار</button>
+        <button type="button" onclick="cp()" style="background:#10b981;color:#fff">📋 نسخ</button>
+        <button type="button" onclick="dl()" style="background:#0284c7;color:#fff">💾 حفظ</button>
+      </div>
+    </div>
+    <div id="res" class="res" dir="rtl">ستظهر الترجمة هنا...</div>
+  </div>
   <script>
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cloudflare.com';
+    let fz = 18, dr = 'rtl', stop = false, tasks = [];
 
-    let currentSize = 18;
-    let currentDir = 'rtl';
-    let isStopped = false;
-
-    async function handlePdfUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const statusDiv = document.getElementById('pdfStatus');
-      const sourceArea = document.getElementById('sourceText');
-      statusDiv.innerText = "⏳ جاري قراءة واستخراج النص من ملف PDF...";
-
+    function setR(m) {
+      const r = document.getElementById('rules'), b = document.getElementById('cBtn');
+      b.classList.toggle('on', m === 1);
+      r.value = m === 1 ? "وضع الشطرنج الصارم: ترجم الشرح فقط، ويُمنع ترجمة أو تعريب أي رمز شطرنجي أو اختصار قطعة أو رقم نقلة (K, Q, R, B, N, 1. e4, Nf3, Qxe4+, O-O, +-). اتركها بالإنجليزية مع عزلها بمسافات." : (m === 2 ? "ترجم الشروحات فقط واترك الأكواد والمصطلحات التقنية بالإنجليزية." : "");
+    }
+    function sz(d) { fz = Math.max(12, Math.min(32, fz + d)); document.getElementById('res').style.fontSize = fz + 'px'; }
+    function dir() { const b = document.getElementById('res'); dr = dr === 'rtl' ? 'ltr' : 'rtl'; b.dir = dr; b.style.textAlign = dr === 'rtl' ? 'right' : 'left'; }
+    function cp() { navigator.clipboard.writeText(document.getElementById('res').innerText); alert("تم النسخ!"); }
+    function dl() {
+      const t = document.getElementById('res').innerText;
+      if (!t || t.includes("ستظهر الترجمة")) return alert("لا يوجد نص بعد.");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "text/plain;charset=utf-8" })); a.download = "translated.txt"; a.click();
+    }
+    function fmt(t) {
+      return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\b((?:[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?|O-O-O|O-O)[+#!?]*)\b/g, '<span class="chess">$1</span>');
+    }
+    function onImg(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { tasks = [{ t: 'img', d: ev.target.result, l: 'صورة مرفوعة' }]; document.getElementById('src').value = ""; document.getElementById('st').innerText = `✅ تم تجهيز الصورة (${f.name})! اضغط ابدأ الترجمة.`; };
+      r.readAsDataURL(f);
+    }
+    async function onPdf(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const st = document.getElementById('st'); tasks = []; document.getElementById('src').value = "";
+      st.innerText = "⏳ جاري فحص صفحات PDF...";
       try {
-        const arrayBuffer = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-        let fullText = "";
-
-        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-          statusDiv.innerText = `⏳ جاري استخراج صفحة ${pageNum} من ${pdf.numPages}...`;
-          const page = await pdf.getPage(pageNum);
-          const textContent = await page.getTextContent();
-          const pageText = textContent.items.map(item => item.str).join(" ");
-          fullText += `--- [صفحة ${pageNum}] ---\n${pageText}\n\n`;
+        const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+        let tc = 0, sc = 0;
+        for (let p = 1; p <= pdf.numPages; p++) {
+          st.innerText = `⏳ فحص صفحة ${p} من ${pdf.numPages}...`;
+          const pg = await pdf.getPage(p);
+          const txt = (await pg.getTextContent()).items.map(i => i.str).join(" ").trim();
+          if (txt.length < 40) {
+            sc++;
+            const vp = pg.getViewport({ scale: 1.5 }), cv = document.createElement('canvas');
+            cv.height = vp.height; cv.width = vp.width;
+            await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+            tasks.push({ t: 'img', d: cv.toDataURL('image/jpeg', 0.85), l: `صفحة ${p} (مصورة)` });
+          } else {
+            tc++;
+            tasks.push({ t: 'txt', d: `--- [صفحة ${p}] ---\n${txt}`, l: `صفحة ${p} (نصية)` });
+          }
         }
-
-        sourceArea.value = fullText;
-        statusDiv.innerText = `✅ تم استخراج ${pdf.numPages} صفحة بنجاح! اضغط الآن على زر "ابدأ الترجمة".`;
-      } catch (error) {
-        statusDiv.innerText = "❌ تعذر قراءة ملف PDF. تأكد أنه ملف نصي وليس صوراً ممسوحة ضوئياً.";
+        st.innerText = `✅ جاهز: ${pdf.numPages} صفحة (${tc} نصية + ${sc} مصورة OCR)! اضغط ابدأ الترجمة.`;
+      } catch { st.innerText = "❌ خطأ في قراءة PDF."; }
+    }
+    function splitTxt(t) {
+      const out = []; let cur = "";
+      for (let p of t.split(/\n+/)) {
+        if ((cur.length + p.length) > 2500 && cur) { out.push({ t: 'txt', d: cur.trim(), l: 'جزء نصي' }); cur = p + "\n\n"; }
+        else cur += p + "\n\n";
       }
+      if (cur.trim()) out.push({ t: 'txt', d: cur.trim(), l: 'جزء نصي' });
+      return out;
     }
-
-    function setChessRule() {
-      document.getElementById('customRules').value = "وضع الشطرنج الصارم: ترجم الشرح والتحليل فقط، ويُمنع منعاً باتاً ترجمة أو تعريب أي رمز شطرنجي أو اختصار قطعة أو رقم نقلة (مثل: K, Q, R, B, N, 1. e4, Nf3, Qxe4+, O-O, +-). اتركها بالإنجليزية كما هي مع عزلها بمسافات واضحة.";
-      document.getElementById('chessBtn').classList.add('active');
-    }
-
-    function setCodeRule() {
-      document.getElementById('customRules').value = "ترجم الشروحات فقط واترك الأكواد البرمجية والمصطلحات التقنية بالإنجليزية كما هي.";
-      document.getElementById('chessBtn').classList.remove('active');
-    }
-
-    function clearRule() {
-      document.getElementById('customRules').value = "";
-      document.getElementById('chessBtn').classList.remove('active');
-    }
-
-    function changeFontSize(delta) {
-      currentSize = Math.max(12, Math.min(32, currentSize + delta));
-      document.getElementById('result').style.fontSize = currentSize + 'px';
-    }
-
-    function toggleDir() {
-      const box = document.getElementById('result');
-      currentDir = currentDir === 'rtl' ? 'ltr' : 'rtl';
-      box.setAttribute('dir', currentDir);
-      box.style.textAlign = currentDir === 'rtl' ? 'right' : 'left';
-    }
-
-    function copyResult() {
-      const text = document.getElementById('result').innerText;
-      navigator.clipboard.writeText(text);
-      alert("تم نسخ الترجمة بالكامل بنجاح!");
-    }
-
-    function downloadTxt() {
-      const text = document.getElementById('result').innerText;
-      if (!text || text.includes("ستظهر الترجمة")) return alert("لا يوجد نص مترجم لحفظه بعد.");
-      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = "translated_book.txt";
-      link.click();
-    }
-
-    function formatChessSymbols(text) {
-      const chessRegex = /\b((?:[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?|O-O-O|O-O)[+#!?]*)\b/g;
-      return text.replace(chessRegex, '<span class="chess-badge">$1</span>');
-    }
-
-    function splitTextSmartly(text, maxChunkSize = 2500) {
-      const paragraphs = text.split(/\n+/);
-      const chunks = [];
-      let currentChunk = "";
-
-      for (let p of paragraphs) {
-        if ((currentChunk.length + p.length) > maxChunkSize && currentChunk.length > 0) {
-          chunks.push(currentChunk.trim());
-          currentChunk = p + "\n\n";
-        } else {
-          currentChunk += p + "\n\n";
-        }
-      }
-      if (currentChunk.trim().length > 0) {
-        chunks.push(currentChunk.trim());
-      }
-      return chunks;
-    }
-
-    function stopTranslation() {
-      isStopped = true;
-      document.getElementById('stopBtn').innerText = "جاري الإيقاف بعد انتهاء الجزء الحالي...";
-    }
-
-    async function translateChunkWithRetry(chunkText, targetLang, customRules, retries = 2) {
-      for (let attempt = 0; attempt <= retries; attempt++) {
+    async function send(tk, targetLang, customRules) {
+      const body = tk.t === 'img' ? { imageBase64: tk.d, targetLang, customRules } : { text: tk.d, targetLang, customRules };
+      for (let a = 0; a < 3; a++) {
         try {
-          const res = await fetch('/api/translate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ text: chunkText, targetLang, customRules })
-          });
-          const data = await res.json();
-          if (data.translatedText) return { ok: true, text: data.translatedText };
-          if (attempt < retries) await new Promise(r => setTimeout(r, 5000));
-        } catch (err) {
-          if (attempt < retries) await new Promise(r => setTimeout(r, 5000));
-        }
+          const r = await fetch('/api/translate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+          const j = await r.json();
+          if (j.translatedText) return j.translatedText;
+        } catch {}
+        await new Promise(r => setTimeout(r, 4000));
       }
-      return { ok: false };
+      return null;
     }
-
-    async function startBatchTranslation() {
-      const text = document.getElementById('sourceText').value;
-      const targetLang = document.getElementById('targetLang').value;
-      const customRules = document.getElementById('customRules').value;
-      const btn = document.getElementById('translateBtn');
-      const stopBtn = document.getElementById('stopBtn');
-      const resultDiv = document.getElementById('result');
-      const progressBar = document.getElementById('progressBar');
-      const progressFill = document.getElementById('progressFill');
-      const progressText = document.getElementById('progressText');
-
-      if (!text.trim()) return alert("يرجى رفع ملف PDF أو إدخال نص للترجمة أولاً");
-
-      isStopped = false;
-      btn.disabled = true;
-      stopBtn.style.display = "block";
-      stopBtn.innerText = "⏹️ إيقاف الترجمة مؤقتاً";
-      progressBar.style.display = "block";
-      resultDiv.innerHTML = "";
-
-      const chunks = splitTextSmartly(text, 2500);
-      let fullTranslatedText = "";
-
-      for (let i = 0; i < chunks.length; i++) {
-        if (isStopped) {
-          progressText.innerText = `تم الإيقاف عند الجزء ${i} من ${chunks.length}`;
-          break;
-        }
-
-        const percent = Math.round(((i) / chunks.length) * 100);
-        progressFill.style.width = percent + "%";
-        progressText.innerText = `جاري ترجمة الجزء ${i + 1} من ${chunks.length} (${percent}%)...`;
-        btn.innerText = `جاري العمل بهدوء ودقة (${i + 1}/${chunks.length})...`;
-
-        const response = await translateChunkWithRetry(chunks[i], targetLang, customRules);
-
-        if (response.ok) {
-          fullTranslatedText += response.text + "\n\n";
-          const escaped = fullTranslatedText
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
-          resultDiv.innerHTML = formatChessSymbols(escaped);
-        } else {
-          fullTranslatedText += `\n[⚠️ تعذر ترجمة الجزء ${i + 1} بعد عدة محاولات]\n\n`;
-          resultDiv.innerText = fullTranslatedText;
-        }
-
-        if (i < chunks.length - 1 && !isStopped) {
-          progressText.innerText = `استراحة قصيرة لحماية الباقة المجانية (${i + 1}/${chunks.length})...`;
-          await new Promise(r => setTimeout(r, 4000));
-        }
+    async function run() {
+      const m = document.getElementById('src').value, lang = document.getElementById('lang').value, rules = document.getElementById('rules').value;
+      const list = tasks.length ? tasks : (m.trim() ? splitTxt(m) : []);
+      if (!list.length) return alert("ارفع ملفاً أو اكتب نصاً أولاً.");
+      const go = document.getElementById('goBtn'), sb = document.getElementById('stBtn'), res = document.getElementById('res'), pb = document.getElementById('pbar'), pf = document.getElementById('pfill'), pt = document.getElementById('ptxt');
+      stop = false; go.disabled = true; sb.style.display = "block"; pb.style.display = "block"; res.innerHTML = "";
+      let all = "";
+      for (let i = 0; i < list.length; i++) {
+        if (stop) { pt.innerText = `توقف عند ${i}/${list.length}`; break; }
+        const pct = Math.round((i / list.length) * 100);
+        pf.style.width = pct + "%"; pt.innerText = `ترجمة ${list[i].l} (${i + 1}/${list.length})...`;
+        const ans = await send(list[i], lang, rules);
+        all += (ans ? ans : `[⚠️ تعذر ترجمة ${list[i].l}]`) + "\n\n";
+        res.innerHTML = fmt(all);
+        if (i < list.length - 1 && !stop) await new Promise(r => setTimeout(r, 3500));
       }
-
-      if (!isStopped) {
-        progressFill.style.width = "100%";
-        progressText.innerText = `✅ اكتملت ترجمة جميع الأجزاء (${chunks.length}/${chunks.length}) بنجاح!`;
-      }
-
-      btn.disabled = false;
-      btn.innerText = "ابدأ الترجمة الدقيقة والمنسقة ✨";
-      stopBtn.style.display = "none";
+      if (!stop) { pf.style.width = "100%"; pt.innerText = `✅ اكتملت الترجمة (${list.length}/${list.length})!`; }
+      go.disabled = false; sb.style.display = "none"; tasks = [];
     }
   </script>
 </body>
